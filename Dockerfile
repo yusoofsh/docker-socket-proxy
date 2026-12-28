@@ -2,14 +2,14 @@
 
 # Pin the current upstream master tree and build its Dockerfile contents
 # directly so the ACLs and entrypoint cannot drift from the source branch.
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS source
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS source
 
 ADD https://github.com/Tecnativa/docker-socket-proxy/archive/1d2966298e83ca5253e1b95b54e9cf6d081855af.tar.gz /tmp/source.tar.gz
 RUN echo '9ec0035edafe5dea7900b2f22cdf805a06d9862dbc1a329a0a12ac73bb09fde9  /tmp/source.tar.gz' | sha256sum -c - \
 	&& mkdir -p /src \
 	&& tar -xzf /tmp/source.tar.gz --strip-components=1 -C /src
 
-FROM haproxy:3.4-alpine@sha256:251da69821897ec8c4819f12b1babbc4b71f562943addc9b9eb14bb6ece40dc6
+FROM haproxy:3.5-alpine@sha256:41d4b184a81d499ecd2fbb5cd3e268a7c93d7c0a4398c26133e1efada4766cd4
 
 EXPOSE 2375
 ENV ALLOW_RESTARTS=0 \
